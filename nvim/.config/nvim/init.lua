@@ -856,7 +856,7 @@ require("lazy").setup({
 				-- <c-k>: Toggle signature help
 				--
 				-- See :h blink-cmp-config-keymap for defining your own keymap
-				preset = "default",
+				preset = "super-tab",
 
 				-- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
 				--    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -897,24 +897,128 @@ require("lazy").setup({
 		},
 	},
 
-	{ -- You can easily change to a different colorscheme.
-		-- Change the name of the colorscheme plugin below, and then
-		-- change the command in the config to whatever the name of that colorscheme is.
-		--
-		-- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
+	{ -- Theme matched to cmux / Ghostty (Golden Hour / Surf Shack)
 		"folke/tokyonight.nvim",
 		priority = 1000, -- Make sure to load this before all the other start plugins.
 		config = function()
 			---@diagnostic disable-next-line: missing-fields
 			require("tokyonight").setup({
+				style = "night",
 				styles = {
 					comments = { italic = false }, -- Disable italics in comments
 				},
+				on_colors = function(colors)
+					-- Golden Hour / Surf Shack palette (from ~/.config/ghostty/config)
+					-- Slightly lifted from cmux background (#1E1A17) for subtle separation
+					colors.bg = "#241F1B"
+					colors.bg_dark = "#1C1815"
+					colors.bg_dark1 = "#161310"
+					colors.bg_highlight = "#2F2923"
+					colors.bg_popup = "#2A241F"
+					colors.bg_statusline = "#2A241F"
+					colors.bg_sidebar = "#1E1A17"
+					colors.bg_float = "#2A241F"
+					colors.bg_visual = "#3D332B"
+					colors.bg_search = "#4E3F32"
+
+					colors.fg = "#EFE6D8"
+					colors.fg_dark = "#D8CCB9"
+					colors.fg_sidebar = "#D8CCB9"
+					colors.fg_float = "#EFE6D8"
+					colors.fg_gutter = "#6E6256"
+					colors.comment = "#8A7C6E"
+					colors.dark3 = "#6E6256"
+					colors.dark5 = "#9C8E7E"
+
+					colors.black = "#181412"
+					colors.terminal_black = "#2B2520"
+					colors.border = "#3D332B"
+					colors.border_highlight = "#6E6256"
+
+					colors.red = "#D96B5A"
+					colors.red1 = "#E8826F"
+					colors.orange = "#E08A64"
+					colors.yellow = "#D9A75A"
+					colors.green = "#8AA874"
+					colors.green1 = "#A3BF8C"
+					colors.green2 = "#5FA8A0"
+					colors.teal = "#5FA8A0"
+					colors.cyan = "#79C2B9"
+					colors.blue = "#6B9AA8"
+					colors.blue0 = "#3D332B"
+					colors.blue1 = "#84B3C2"
+					colors.blue2 = "#79C2B9"
+					colors.blue5 = "#84B3C2"
+					colors.blue6 = "#A3BF8C"
+					colors.blue7 = "#3D332B"
+					colors.purple = "#C78998"
+					colors.magenta = "#D9A1AE"
+					colors.magenta2 = "#E8826F"
+
+					colors.error = "#D96B5A"
+					colors.warning = "#D9A75A"
+					colors.info = "#6B9AA8"
+					colors.hint = "#5FA8A0"
+					colors.todo = "#E08A64"
+
+					colors.git = {
+						add = "#8AA874",
+						change = "#D9A75A",
+						delete = "#D96B5A",
+						ignore = "#6E6256",
+					}
+					colors.diff = {
+						add = "#273022",
+						delete = "#36221F",
+						change = "#332B20",
+						text = "#4A3E2D",
+					}
+					colors.terminal = {
+						black = "#2B2520",
+						black_bright = "#6E6256",
+						red = "#D96B5A",
+						red_bright = "#E8826F",
+						green = "#8AA874",
+						green_bright = "#A3BF8C",
+						yellow = "#D9A75A",
+						yellow_bright = "#E8BC74",
+						blue = "#6B9AA8",
+						blue_bright = "#84B3C2",
+						magenta = "#C78998",
+						magenta_bright = "#D9A1AE",
+						cyan = "#5FA8A0",
+						cyan_bright = "#79C2B9",
+						white = "#D8CCB9",
+						white_bright = "#FAF3E8",
+					}
+					colors.rainbow = {
+						"#6B9AA8",
+						"#D9A75A",
+						"#8AA874",
+						"#5FA8A0",
+						"#D9A1AE",
+						"#C78998",
+						"#E08A64",
+						"#D96B5A",
+					}
+				end,
+				on_highlights = function(hl, c)
+					hl.Visual = { bg = "#3D332B", fg = "#FAF3E8" }
+					hl.Cursor = { bg = "#E08A64", fg = "#1E1A17" }
+					hl.CursorLine = { bg = "#2B2520" }
+					hl.LineNr = { fg = "#6E6256" }
+					hl.CursorLineNr = { fg = "#E08A64", bold = true }
+					hl.WinSeparator = { fg = "#3D332B" }
+					hl.FloatBorder = { fg = "#6E6256", bg = c.bg_float }
+					hl.TelescopeBorder = { fg = "#6E6256", bg = c.bg_float }
+					hl.TelescopePromptBorder = { fg = "#E08A64", bg = c.bg_float }
+					hl.Search = { bg = "#4E3F32", fg = "#FAF3E8" }
+					hl.IncSearch = { bg = "#E08A64", fg = "#1E1A17" }
+					hl.CurSearch = { bg = "#E08A64", fg = "#1E1A17" }
+					hl.MatchParen = { fg = "#E8BC74", bold = true, underline = true }
+				end,
 			})
 
-			-- Load the colorscheme here.
-			-- Like many other themes, this one has different styles, and you could load
-			-- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
 			vim.cmd.colorscheme("tokyonight-night")
 		end,
 	},
